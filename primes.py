@@ -1,25 +1,21 @@
 from math import sqrt
 
 
-def isprime(n):        #vérifie si n est un nombre premier
-    p=0
+def isprime(n):
     if n<2:
-        
-    for i in range (2,sqrt(n)+1):
+        return False 
+    for i in range (2,int(sqrt(n))+1):
         if n % i == 0:
-            p=p+1
-    if p == 0:
-        return True
-    else:
-        return False        
+            return False
+    return True   
 
 
-def main():            #affiche les nombres premiers inférieurs à 100
+def main():
     L = []
     for n in range(100):
         if isprime(n) == True:
             L.append(n)
-    print("les nombres premiers inférieurs à cent sont",L)
+    print(" ".join(str(x) for x in L))
 
 
 if __name__ == "__main__":
